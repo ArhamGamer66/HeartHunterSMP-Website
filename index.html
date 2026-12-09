@@ -4,156 +4,305 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HeartHunter SMP | Official Website</title>
+<title>HeartHunter SMP | Minecraft Survival</title>
+<meta name="description" content="Join HeartHunter SMP, fight, survive and build your legacy.">
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #090909;
-    color: white;
+  background: #101114;
+  color: #eeeeee;
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --red: #d73542;
+  --panel: #191b20;
+  --muted: #999da5;
 }
 
 header {
-    background: #111;
-    padding: 22px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 2px solid #e32636;
+  height: 76px;
+  padding: 0 8%;
+  background: #121317;
+  border-bottom: 1px solid #292a30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: 900;
-    color: #ff303f;
+  color: white;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+nav {
+  display: flex;
+  gap: 26px;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 22px;
-    font-weight: bold;
+  text-decoration: none;
+  color: #c4c5ca;
+  font-size: 13px;
+  font-weight: bold;
 }
 
 nav a:hover {
-    color: #ff303f;
+  color: var(--red);
 }
 
 .hero {
-    min-height: 600px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px;
-    background:
-    linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)),
-    url("https://images.unsplash.com/photo-1607513746994-51f730a44832?auto=format&fit=crop&w=1600&q=85");
-    background-size: cover;
-    background-position: center;
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 20px;
+  background:
+    linear-gradient(90deg,rgba(10,11,14,.88),rgba(10,11,14,.55)),
+    linear-gradient(0deg,#101114,transparent),
+    url("https://images.unsplash.com/photo-1607513746994-51f730a44832?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.tag {
+  color: #e46a73;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin-bottom: 22px;
 }
 
 .hero h1 {
-    font-size: clamp(42px, 8vw, 80px);
-    font-weight: 900;
-    color: #ff303f;
-    text-shadow: 3px 3px #590000;
+  font-size: clamp(40px,7vw,76px);
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: var(--red);
 }
 
 .hero p {
-    font-size: 19px;
-    margin: 20px 0;
-    color: #ddd;
+  color: #c3c3c3;
+  margin: 20px 0 30px;
+  line-height: 1.7;
 }
 
-.ip {
-    background: #1b1b1b;
-    border: 1px solid #ff303f;
-    padding: 16px 25px;
-    border-radius: 8px;
-    font-size: 18px;
-    margin: 15px;
+.btn {
+  display: inline-block;
+  padding: 14px 23px;
+  background: var(--red);
+  color: white;
+  border: 1px solid var(--red);
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
 }
 
-button {
-    background: #e32636;
-    border: none;
-    color: white;
-    padding: 15px 30px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 5px;
+.btn:hover {
+  background: #b92734;
 }
 
-button:hover {
-    background: #ff5260;
-    transform: scale(1.04);
+.btn-outline {
+  background: transparent;
+  border-color: #555;
+}
+
+.btn-outline:hover {
+  background: #24252a;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ip-panel {
+  margin: 35px auto 0;
+  padding: 18px;
+  background: #17191edb;
+  border: 1px solid #393a40;
+  border-radius: 5px;
+  max-width: 390px;
+}
+
+.ip-panel small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.ip-panel strong {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+#copyMessage {
+  color: #e46a73;
+  margin-top: 10px;
+  font-size: 12px;
 }
 
 section {
-    padding: 75px 8%;
-    text-align: center;
+  padding: 85px 8%;
 }
 
-h2 {
-    color: #ff303f;
-    font-size: 35px;
-    margin-bottom: 35px;
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
 }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
+.section-heading small {
+  color: var(--red);
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  margin: 14px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 18px;
 }
 
 .card {
-    background: #171717;
-    border: 1px solid #333;
-    border-bottom: 3px solid #e32636;
-    padding: 35px 20px;
-    border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid #2a2c33;
+  padding: 30px 23px;
+  border-radius: 5px;
+}
+
+.card:hover {
+  border-color: #97414a;
 }
 
 .card h3 {
-    color: #ff303f;
-    margin-bottom: 15px;
+  color: #f0f0f0;
+  margin-bottom: 12px;
 }
 
 .card p {
-    color: #bbb;
-    line-height: 1.6;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
 }
 
-.join {
-    background: #151515;
+.rank-card {
+  text-align: center;
+  border-top: 3px solid var(--red);
+}
+
+.rank-card h3 {
+  font-size: 25px;
+  color: #f1d7d9;
+  letter-spacing: 1px;
+}
+
+.rank-card small {
+  color: #888;
+  display: block;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+
+.discord-section {
+  background: #181a20;
+  border-top: 1px solid #292b31;
+  border-bottom: 1px solid #292b31;
+  text-align: center;
+}
+
+.discord-section p {
+  color: #a7a8ae;
+  max-width: 550px;
+  margin: 0 auto 25px;
+  line-height: 1.8;
+}
+
+.discord-btn {
+  background: #5865f2;
+  border-color: #5865f2;
+}
+
+.discord-btn:hover {
+  background: #4752c4;
 }
 
 footer {
-    background: #080808;
-    border-top: 1px solid #333;
-    padding: 30px;
-    text-align: center;
-    color: #888;
+  padding: 35px 15px;
+  text-align: center;
+  background: #0c0d10;
+  border-top: 1px solid #292a30;
 }
 
-@media(max-width:600px) {
-    header {
-        flex-direction: column;
-        gap: 18px;
-    }
-    nav a {
-        margin: 0 7px;
-        font-size: 13px;
-    }
+footer p {
+  color: #777;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer .logo {
+  margin-bottom: 12px;
+}
+
+@media(max-width:650px) {
+  header {
+    height: auto;
+    padding: 20px 12px;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  section {
+    padding: 65px 5%;
+  }
 }
 </style>
 </head>
@@ -161,73 +310,180 @@ footer {
 <body>
 
 <header>
-    <div class="logo">❤ HEART HUNTER</div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#features">Features</a>
-        <a href="#join">Join</a>
-    </nav>
+  <div class="logo">HEART<span>HUNTER</span></div>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#features">FEATURES</a>
+    <a href="#ranks">RANKS</a>
+    <a href="#discord">DISCORD</a>
+  </nav>
 </header>
 
+<main>
+
 <div class="hero" id="home">
-    <h1>HEARTHUNTER SMP</h1>
-    <p>SURVIVE. FIGHT. CONQUER.</p>
-    <div class="ip" id="serverIP">
-        hearthuntersmps5.play.hosting
+  <div class="hero-content">
+
+    <div class="tag">MINECRAFT SURVIVAL SERVER</div>
+
+    <h1>HEART<span>HUNTER</span> SMP</h1>
+
+    <p>
+      A world built for players who love survival,
+      competition and PvP.
+      Make your name. Build your legacy.
+    </p>
+
+    <div class="buttons">
+      <button class="btn" onclick="copyIP()">
+        COPY SERVER IP
+      </button>
+
+      <a class="btn btn-outline"
+         href="https://discord.gg/XGTmvCy8F9"
+         target="_blank">
+        JOIN DISCORD
+      </a>
     </div>
-    <button onclick="copyIP()">COPY SERVER IP</button>
-    <p id="copyMessage"></p>
+
+    <div class="ip-panel">
+      <small>JAVA SERVER ADDRESS</small>
+      <strong>hearthuntersmp.play.hosting</strong>
+      <div id="copyMessage"></div>
+    </div>
+
+  </div>
 </div>
 
 <section id="features">
-    <h2>SERVER FEATURES</h2>
 
-    <div class="cards">
-        <div class="card">
-            <h3>⚔️ PvP Battles</h3>
-            <p>Fight other players and prove your strength.</p>
-        </div>
+  <div class="section-heading">
+    <small>THE SERVER</small>
+    <h2>WHAT TO EXPECT</h2>
+    <p>Everything you need for your next survival adventure.</p>
+  </div>
 
-        <div class="card">
-            <h3>❤️ Lifesteal</h3>
-            <p>Battle enemies and steal their hearts.</p>
-        </div>
+  <div class="features">
 
-        <div class="card">
-            <h3>💰 Economy</h3>
-            <p>Trade, earn money and build your wealth.</p>
-        </div>
-
-        <div class="card">
-            <h3>🏆 Ranks</h3>
-            <p>Rise through the ranks and become a legend.</p>
-        </div>
+    <div class="card">
+      <h3>PvP Combat</h3>
+      <p>Challenge other players and prove your fighting skills.</p>
     </div>
+
+    <div class="card">
+      <h3>Lifesteal</h3>
+      <p>Fight, survive and compete in a Lifesteal world.</p>
+    </div>
+
+    <div class="card">
+      <h3>Player Economy</h3>
+      <p>Trade items, earn money and grow your wealth.</p>
+    </div>
+
+    <div class="card">
+      <h3>Community</h3>
+      <p>Meet players, make alliances and take part in the community.</p>
+    </div>
+
+  </div>
+
 </section>
 
-<section class="join" id="join">
-    <h2>READY TO JOIN?</h2>
-    <p>Enter HeartHunter SMP and start your adventure!</p>
-    <br>
-    <button onclick="copyIP()">COPY SERVER IP</button>
+<section id="ranks">
+
+  <div class="section-heading">
+    <small>SERVER RANKS</small>
+    <h2>CHOOSE YOUR RANK</h2>
+    <p>Explore the ranks available in HeartHunter SMP.</p>
+  </div>
+
+  <div class="features">
+
+    <div class="card rank-card">
+      <small>RANK 01</small>
+      <h3>BOSS</h3>
+    </div>
+
+    <div class="card rank-card">
+      <small>RANK 02</small>
+      <h3>LOYAL</h3>
+    </div>
+
+    <div class="card rank-card">
+      <small>RANK 03</small>
+      <h3>VIP</h3>
+    </div>
+
+    <div class="card rank-card">
+      <small>RANK 04</small>
+      <h3>MVP</h3>
+    </div>
+
+    <div class="card rank-card">
+      <small>RANK 05</small>
+      <h3>HUNTER</h3>
+    </div>
+
+  </div>
+
 </section>
+
+<section class="discord-section" id="discord">
+
+  <div class="section-heading">
+    <small>OUR COMMUNITY</small>
+    <h2>JOIN OUR DISCORD</h2>
+  </div>
+
+  <p>
+    Get server announcements, meet other players,
+    follow updates and become part of HeartHunter SMP.
+  </p>
+
+  <a class="btn discord-btn"
+     href="https://discord.gg/XGTmvCy8F9"
+     target="_blank"
+     rel="noopener">
+     JOIN THE DISCORD SERVER
+  </a>
+
+</section>
+
+<section style="text-align:center">
+
+  <div class="section-heading">
+    <small>YOUR NEXT ADVENTURE</small>
+    <h2>READY TO JOIN?</h2>
+    <p>Connect to HeartHunter SMP and start playing.</p>
+  </div>
+
+  <button class="btn" onclick="copyIP()">COPY SERVER IP</button>
+
+</section>
+
+</main>
 
 <footer>
-    <p>© 2026 HeartHunter SMP. All Rights Reserved.</p>
-    <p>Survive. Fight. Conquer.</p>
+  <div class="logo">HEART<span>HUNTER</span> SMP</div>
+  <p>Survive. Fight. Conquer.</p>
+  <p>© 2026 HeartHunter SMP. All rights reserved.</p>
 </footer>
 
 <script>
 function copyIP() {
-    navigator.clipboard.writeText("hearthuntersmps5.play.hosting")
-    .then(() => {
-        document.getElementById("copyMessage").innerText =
-        "SERVER IP COPIED!";
-    })
-    .catch(() => {
-        document.getElementById("copyMessage").innerText =
-        "Copy this IP: hearthuntersmps5.play.hosting";
+  const ip = "hearthuntersmp.play.hosting";
+  const message = document.getElementById("copyMessage");
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(ip).then(() => {
+      message.textContent = "Server IP copied!";
+    }).catch(() => {
+      message.textContent = "Server IP: " + ip;
     });
+  } else {
+    message.textContent = "Server IP: " + ip;
+  }
 }
 </script>
 
