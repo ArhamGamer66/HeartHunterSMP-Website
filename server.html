@@ -3,20 +3,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Server | HeartHunter SMP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server Status | HeartHunter SMP</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#111;color:#eee;font-family:Arial,sans-serif;line-height:1.6}
 a{text-decoration:none;color:inherit}
-header{background:#171717;border-bottom:1px solid #333;padding:20px 0}
 .wrap{width:min(1050px,90%);margin:auto}
+header{background:#181818;border-bottom:1px solid #333;padding:20px 0}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:20px}
 .logo{font-size:20px;font-weight:900;letter-spacing:1px}
 .logo span{color:#d84a4a}
 nav{display:flex;gap:22px;flex-wrap:wrap}
 nav a{font-size:13px;color:#bbb}
-nav a:hover,nav a.active{color:#fff}
+nav a:hover,nav .active{color:white}
 .hero{padding:65px 0 45px;border-bottom:1px solid #333;background:#191919}
 .tag{font-size:11px;color:#e05b5b;letter-spacing:3px;font-weight:bold}
 h1{font-size:48px;line-height:1.15;margin:10px 0}
@@ -33,22 +33,21 @@ h2{font-size:24px;margin-bottom:8px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
 .stat{background:#141414;border:1px solid #303030;padding:20px}
 .number{font-size:32px;font-weight:bold}
-.number small{font-size:16px;color:#999;font-weight:normal}
 .bar{height:7px;background:#333;margin-top:12px}
 .fill{height:100%;width:0;background:#d84a4a}
 .address{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#141414;border:1px solid #333;padding:15px;margin-top:20px}
 .address code{font-size:14px;overflow-wrap:anywhere}
-button{background:#d84a4a;border:0;color:#fff;padding:10px 15px;font-weight:bold;cursor:pointer}
+button{background:#d84a4a;border:0;color:white;padding:10px 15px;font-weight:bold;cursor:pointer}
 button:hover{background:#b93636}
 #updated{color:#888;font-size:12px;margin-top:12px}
 .info{color:#aaa;font-size:14px}
 footer{border-top:1px solid #333;background:#171717;padding:25px 0;color:#888;font-size:12px}
 @media(max-width:650px){
- .nav{align-items:flex-start;flex-direction:column}
- nav{gap:14px}
- h1{font-size:38px}
- .stats{grid-template-columns:1fr}
- .address{align-items:flex-start;flex-direction:column}
+.nav{align-items:flex-start;flex-direction:column}
+nav{gap:14px}
+h1{font-size:38px}
+.stats{grid-template-columns:1fr}
+.address{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
@@ -70,14 +69,14 @@ footer{border-top:1px solid #333;background:#171717;padding:25px 0;color:#888;fo
 <div class="hero">
 <div class="wrap">
 <div class="tag">HEARTHUNTER SMP / SERVER</div>
-<h1>THE SERVER</h1>
-<p>Everything you need to join HeartHunter SMP. Check the server status, copy the address and get in game.</p>
+<h1>SERVER STATUS</h1>
+<p>Check whether HeartHunter SMP is online, see how many players are playing and get the server address.</p>
 </div>
 </div>
 
 <main class="wrap">
 <h2>Live server information</h2>
-<p class="sub">Server status and player information, updated automatically.</p>
+<p class="sub">Automatically refreshed every 60 seconds.</p>
 
 <div class="panel">
 <div class="statusline">
@@ -164,11 +163,13 @@ fill.style.width="0%";
 updated.textContent="Could not check server.";
 }
 }
+
 function copyIP(){
 navigator.clipboard.writeText(SERVER).then(()=>{
 alert("Server address copied!");
 }).catch(()=>alert("Server address: "+SERVER));
 }
+
 checkServer();
 setInterval(checkServer,60000);
 </script>
